@@ -28,12 +28,17 @@ from core import (
     TradeRecorder
 )
 
-# Import MT5Connector from utils if available
+# Import MT5Connector
 try:
-    from utils.mt5_connector import MT5Connector
+    # Try local MT5Connector first
+    from mt5_connector import MT5Connector
 except ImportError:
-    print("⚠️ Warning: MT5Connector not found in utils. Using basic MT5 operations.")
-    MT5Connector = None
+    try:
+        # Try from utils directory (parent)
+        from utils.mt5_connector import MT5Connector
+    except ImportError:
+        print("⚠️ Warning: MT5Connector not found. Using basic MT5 operations.")
+        MT5Connector = None
 
 
 class TradingBot:
